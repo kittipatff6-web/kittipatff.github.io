@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สำหรับครู | SAMS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-role="teacher">
+
+<div class="app-shell">
+
+  <aside class="side-nav" id="sidebar">
+    <div class="side-nav__brand">
+      <span class="side-nav__brand-mark">
+        <img src="assets/images/logo.png" alt="SAMS" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/2436/2436874.png'" class="side-nav__brand-img">
+      </span>
+      <span class="side-nav__brand-text">SAMS</span>
+    </div>
+
+    <nav class="side-nav__links">
+      <a href="dashboard.html" class="side-nav__link">
+        <span class="side-nav__icon"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828765.png" alt=""></span>
+        <span>แดชบอร์ด</span>
+      </a>
+      <a href="teacher.html" class="side-nav__link side-nav__link--current">
+        <span class="side-nav__icon"><img src="https://cdn-icons-png.flaticon.com/512/2088/2088617.png" alt=""></span>
+        <span>กิจกรรมของฉัน</span>
+      </a>
+      <a href="reports.html" class="side-nav__link">
+        <span class="side-nav__icon"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt=""></span>
+        <span>รายงาน</span>
+      </a>
+    </nav>
+
+    <button class="side-nav__signout" id="btnLogout">
+      <span class="side-nav__icon"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png" alt=""></span>
+      <span>ออกจากระบบ</span>
+    </button>
+  </aside>
+
+  <div class="side-nav-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-main">
+
+    <header class="app-topbar">
+      <button class="app-topbar__menu" id="btnMenuToggle" aria-label="เปิดเมนู">
+        <img src="https://cdn-icons-png.flaticon.com/512/3917/3917215.png" alt="เมนู">
+      </button>
+
+      <h1 class="app-topbar__heading">จัดการกิจกรรม</h1>
+
+      <div class="app-topbar__tools">
+        <button class="app-topbar__bell" id="btnNotify" aria-label="การแจ้งเตือน">
+          <img src="https://cdn-icons-png.flaticon.com/512/1827/1827344.png" alt="">
+          <span class="badge-dot" id="notifyDot" hidden></span>
+        </button>
+        <div class="app-topbar__profile">
+          <img src="https://cdn-icons-png.flaticon.com/512/236/236831.png" class="app-topbar__avatar" alt="">
+          <div class="app-topbar__meta">
+            <span class="app-topbar__name" id="userName">ครูสมชาย ใจดี</span>
+            <span class="app-topbar__role">ครู</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+
+      <section class="page-hero">
+        <div class="page-hero__text">
+          <span class="page-hero__eyebrow">ภาพรวมของฉัน</span>
+          <h2 class="page-hero__title">กิจกรรมที่ดูแลอยู่ตอนนี้</h2>
+          <p class="page-hero__desc">ติดตาม สร้าง และเช็กชื่อกิจกรรมของคุณได้ในที่เดียว</p>
+        </div>
+        <div class="page-hero__stats">
+          <div class="page-hero__stat page-hero__stat--blue">
+            <img src="https://cdn-icons-png.flaticon.com/512/2088/2088617.png" class="page-hero__stat-icon" alt="">
+            <span class="page-hero__stat-value" id="statTotalActivities">--</span>
+            <span class="page-hero__stat-label">กิจกรรมทั้งหมด</span>
+          </div>
+          <div class="page-hero__stat page-hero__stat--pink">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png" class="page-hero__stat-icon" alt="">
+            <span class="page-hero__stat-value" id="statOngoing">--</span>
+            <span class="page-hero__stat-label">กำลังดำเนินการ</span>
+          </div>
+          <div class="page-hero__stat page-hero__stat--blue">
+            <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" class="page-hero__stat-icon" alt="">
+            <span class="page-hero__stat-value" id="statParticipants">--</span>
+            <span class="page-hero__stat-label">นักเรียนลงทะเบียนรวม</span>
+          </div>
+          <div class="page-hero__stat page-hero__stat--pink">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" class="page-hero__stat-icon" alt="">
+            <span class="page-hero__stat-value" id="statCompleted">--</span>
+            <span class="page-hero__stat-label">เสร็จสิ้นแล้ว</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="panel-tabs" id="teacherTabs">
+        <button class="tab-btn tab-btn--active" data-tab="activities">กิจกรรมทั้งหมด</button>
+        <button class="tab-btn" data-tab="assign">มอบหมายครูรับผิดชอบ</button>
+        <button class="tab-btn" data-tab="attendance">เช็กชื่อ / ให้คะแนน / บันทึกชั่วโมง</button>
+      </nav>
+
+      <section class="tab-panel tab-panel--active" id="tab-activities">
+
+        <div class="split-layout">
+
+          <div class="split-layout__main">
+
+            <div class="toolbar-bar">
+              <button class="btn btn--primary" id="btnAddActivity">
+                <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png" alt="">
+                เพิ่มกิจกรรม
+              </button>
+
+              <div class="toolbar-bar__filters">
+                <div class="search-box">
+                  <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="">
+                  <input type="text" id="searchActivities" placeholder="ค้นหาชื่อกิจกรรม...">
+                </div>
+
+                <select class="filter-select" id="filterActivityType">
+                  <option value="">ทุกประเภท</option>
+                </select>
+
+                <select class="filter-select" id="filterActivityStatus">
+                  <option value="">ทุกสถานะ</option>
+                  <option value="active">Active</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel panel--table">
+              <table class="data-table" id="tblActivities">
+                <thead>
+                  <tr>
+                    <th>รหัสกิจกรรม</th>
+                    <th>ชื่อกิจกรรม</th>
+                    <th>ประเภท</th>
+                    <th>วันที่จัด</th>
+                    <th>สถานที่</th>
+                    <th>ผู้เข้าร่วม</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="tblActivitiesBody"></tbody>
+              </table>
+
+              <div class="table-skeleton" id="activitiesSkeleton" hidden>
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+              </div>
+
+              <div class="empty-state" id="activitiesEmpty" hidden>
+                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486754.png" alt="">
+                <p>ยังไม่มีกิจกรรมที่คุณสร้าง</p>
+                <button class="btn btn--primary" id="btnAddActivityEmpty">เพิ่มกิจกรรมแรกของคุณ</button>
+              </div>
+
+              <div class="pagination" id="paginationActivities">
+                <button class="pagination__btn" id="pgPrev" disabled>‹</button>
+                <span class="pagination__info" id="pgInfo">หน้า 1 / 1</span>
+                <button class="pagination__btn" id="pgNext" disabled>›</button>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="split-layout__side">
+            <div class="panel panel--chart">
+              <h2 class="panel__title">ผู้เข้าร่วมแยกตามประเภทกิจกรรม</h2>
+              <div class="panel__chart-body">
+                <canvas id="chartActivitiesByType"></canvas>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-assign">
+
+        <div class="toolbar-bar">
+          <button class="btn btn--primary" id="btnAssignTeacher">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png" alt="">
+            มอบหมายครูให้กิจกรรม
+          </button>
+
+          <div class="toolbar-bar__filters">
+            <div class="search-box">
+              <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="">
+              <input type="text" id="searchAssign" placeholder="ค้นหากิจกรรม...">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--table">
+          <table class="data-table" id="tblAssign">
+            <thead>
+              <tr>
+                <th>กิจกรรม</th>
+                <th>ครูผู้รับผิดชอบ</th>
+                <th>บทบาทในกิจกรรม</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="tblAssignBody"></tbody>
+          </table>
+
+          <div class="table-skeleton" id="assignSkeleton" hidden>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+
+          <div class="empty-state" id="assignEmpty" hidden>
+            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486754.png" alt="">
+            <p>ยังไม่มีการมอบหมายครูรับผิดชอบกิจกรรม</p>
+          </div>
+
+          <div class="pagination" id="paginationAssign">
+            <button class="pagination__btn" id="pgAssignPrev" disabled>‹</button>
+            <span class="pagination__info" id="pgAssignInfo">หน้า 1 / 1</span>
+            <button class="pagination__btn" id="pgAssignNext" disabled>›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-attendance">
+
+        <div class="toolbar-bar">
+          <select class="filter-select" id="selectActivityForAttendance">
+            <option value="">-- เลือกกิจกรรม --</option>
+          </select>
+
+          <div class="toolbar-bar__filters">
+            <div class="search-box">
+              <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="">
+              <input type="text" id="searchAttendance" placeholder="ค้นหานักเรียน...">
+            </div>
+
+            <button class="btn btn--secondary" id="btnSaveAttendance">
+              <img src="https://cdn-icons-png.flaticon.com/512/1828/1828506.png" alt="">
+              บันทึกผล
+            </button>
+          </div>
+        </div>
+
+        <div class="panel panel--table">
+          <table class="data-table" id="tblAttendance">
+            <thead>
+              <tr>
+                <th>รหัสนักเรียน</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>เข้าร่วม (Check-in)</th>
+                <th>คะแนนจิตพิสัย</th>
+                <th>ชั่วโมงกิจกรรม</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="tblAttendanceBody"></tbody>
+          </table>
+
+          <div class="table-skeleton" id="attendanceSkeleton" hidden>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+
+          <div class="empty-state" id="attendanceEmpty" hidden>
+            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486754.png" alt="">
+            <p>กรุณาเลือกกิจกรรมเพื่อดูรายชื่อนักเรียนที่ลงทะเบียน</p>
+          </div>
+
+          <div class="pagination" id="paginationAttendance">
+            <button class="pagination__btn" id="pgAttPrev" disabled>‹</button>
+            <span class="pagination__info" id="pgAttInfo">หน้า 1 / 1</span>
+            <button class="pagination__btn" id="pgAttNext" disabled>›</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalActivity" hidden>
+  <div class="modal">
+    <div class="modal__header">
+      <h3 id="modalActivityTitle">เพิ่มกิจกรรมใหม่</h3>
+      <button class="modal__close" id="modalActivityClose">&times;</button>
+    </div>
+    <form class="modal__body" id="formActivity">
+      <input type="hidden" id="fldActivityId">
+
+      <label class="form-field">
+        <span>ชื่อกิจกรรม</span>
+        <input type="text" id="fldActivityName" required>
+      </label>
+
+      <label class="form-field">
+        <span>ประเภทกิจกรรม</span>
+        <select id="fldActivityType" required></select>
+      </label>
+
+      <label class="form-field">
+        <span>ปีการศึกษา</span>
+        <select id="fldActivityYear" required></select>
+      </label>
+
+      <div class="form-row">
+        <label class="form-field">
+          <span>วันที่/เวลาเริ่ม</span>
+          <input type="datetime-local" id="fldActivityStart" required>
+        </label>
+        <label class="form-field">
+          <span>วันที่/เวลาสิ้นสุด</span>
+          <input type="datetime-local" id="fldActivityEnd" required>
+        </label>
+      </div>
+
+      <label class="form-field">
+        <span>สถานที่</span>
+        <input type="text" id="fldActivityLocation">
+      </label>
+
+      <label class="form-field">
+        <span>จำนวนผู้เข้าร่วมสูงสุด</span>
+        <input type="number" id="fldActivityMax" min="1">
+      </label>
+
+      <label class="form-field">
+        <span>รายละเอียด</span>
+        <textarea id="fldActivityDesc" rows="3"></textarea>
+      </label>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="btnCancelActivity">ยกเลิก</button>
+        <button type="submit" class="btn btn--primary">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalAssign" hidden>
+  <div class="modal">
+    <div class="modal__header">
+      <h3>มอบหมายครูให้กิจกรรม</h3>
+      <button class="modal__close" id="modalAssignClose">&times;</button>
+    </div>
+    <form class="modal__body" id="formAssign">
+      <label class="form-field">
+        <span>กิจกรรม</span>
+        <select id="fldAssignActivity" required></select>
+      </label>
+      <label class="form-field">
+        <span>ครูผู้รับผิดชอบ</span>
+        <select id="fldAssignTeacher" required></select>
+      </label>
+      <label class="form-field">
+        <span>บทบาทในกิจกรรม</span>
+        <input type="text" id="fldAssignRole" placeholder="เช่น หัวหน้าโครงการ, ผู้ช่วย">
+      </label>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="btnCancelAssign">ยกเลิก</button>
+        <button type="submit" class="btn btn--primary">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalConfirm" hidden>
+  <div class="modal modal--sm">
+    <div class="modal__body modal__body--center">
+      <img src="https://cdn-icons-png.flaticon.com/512/564/564619.png" class="modal__confirm-icon" alt="">
+      <p id="confirmMessage">คุณต้องการลบรายการนี้ใช่หรือไม่?</p>
+      <div class="modal__footer modal__footer--center">
+        <button class="btn btn--ghost" id="btnConfirmCancel">ยกเลิก</button>
+        <button class="btn btn--danger" id="btnConfirmOk">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

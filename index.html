@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบ | SAMS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="login-page">
+
+<div class="login-scene">
+
+  <div class="login-scene__decor" aria-hidden="true">
+    <img src="https://cdn-icons-png.flaticon.com/512/2583/2583344.png" alt="">
+    <img src="https://cdn-icons-png.flaticon.com/512/2913/2913136.png" alt="">
+    <img src="https://cdn-icons-png.flaticon.com/512/3079/3079165.png" alt="">
+    <img src="https://cdn-icons-png.flaticon.com/512/727/727245.png" alt="">
+  </div>
+
+  <div class="login-card">
+
+    <div class="login-card__brand">
+      <img src="assets/images/logo.png" alt="SAMS" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/2436/2436874.png'" class="login-card__logo">
+      <h1 class="login-card__title">SAMS</h1>
+      <p class="login-card__tagline">School Activity Management System</p>
+    </div>
+
+    <div class="login-card__header">
+      <h2>เข้าสู่ระบบ</h2>
+      <p>กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งานระบบ</p>
+    </div>
+
+    <form class="login-form" id="formLogin">
+
+      <label class="form-field">
+        <span>ชื่อผู้ใช้</span>
+        <div class="input-with-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/236/236831.png" alt="">
+          <input type="text" id="fldUsername" placeholder="username" autocomplete="username" required>
+        </div>
+      </label>
+
+      <label class="form-field">
+        <span>รหัสผ่าน</span>
+        <div class="input-with-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2748/2748558.png" alt="" id="lockIcon">
+          <input type="password" id="fldPassword" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="input-with-icon__toggle" id="btnTogglePassword" aria-label="แสดง/ซ่อนรหัสผ่าน">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="" id="toggleEyeIcon">
+          </button>
+        </div>
+      </label>
+
+      <div class="login-form__row">
+        <label class="checkbox-field">
+          <input type="checkbox" id="fldRemember">
+          <span>จดจำฉันไว้</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" id="btnLogin">
+        <span class="btn__label">เข้าสู่ระบบ</span>
+        <span class="btn__spinner" id="loginSpinner" hidden></span>
+      </button>
+    </form>
+
+    <p class="login-card__footer">© 2026 SAMS — School Activity Management System</p>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
