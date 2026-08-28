@@ -3,11 +3,15 @@
     "activeCommit": 0,
     "commits": [
         {
-            "activePatchIndex": 0,
+            "activePatchIndex": 1,
             "patches": [
                 {
                     "date": 1787942692336,
                     "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1787960889779,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -25,13 +25,13 @@\n   </div>\r\n \r\n   <div class=\"login-card\">\r\n \r\n-    <div class=\"login-card__brand\">\r\n+    <!-- <div class=\"login-card__brand\">\r\n       <img src=\"assets/images/logo.png\" alt=\"SAMS\" onerror=\"this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/2436/2436874.png'\" class=\"login-card__logo\">\r\n       <h1 class=\"login-card__title\">SAMS</h1>\r\n       <p class=\"login-card__tagline\">School Activity Management System</p>\r\n-    </div>\r\n+    </div> -->\r\n \r\n     <div class=\"login-card__header\">\r\n       <h2>เข้าสู่ระบบ</h2>\r\n       <p>กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งานระบบ</p>\r\n"
                 }
             ],
             "date": 1787942692336,
